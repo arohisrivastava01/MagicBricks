@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d8232a">
+  <meta name="description" content="Find your place with verified homes, local insights and smart property tools.">
+  <title>MagicBricks — Find your place</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar wrap">
+      <a class="brand" href="#" aria-label="MagicBricks home"><span class="brand-mark">M</span><span>magic<span>bricks</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover" class="active">Buy</a><a href="#discover" data-mode="Rent">Rent</a><a href="#discover" data-mode="PG">PG</a><a href="#discover" data-mode="Commercial">Commercial</a><a href="#projects">New Projects</a><a href="#loan">Home Loans</a><a href="#worth">PropWorth</a><a href="#guides">Help</a>
+      </nav>
+      <div class="header-actions">
+        <button class="city-button" id="cityButton" aria-haspopup="dialog"><span class="pin-icon">⌖</span><span id="currentCity">Bengaluru</span><span>⌄</span></button>
+        <button class="icon-button" id="savedButton" aria-label="Shortlisted properties">♡<i id="savedCount">0</i></button>
+        <button class="account-button" id="accountButton">Login</button>
+        <button class="post-button" id="postButton">Post Property <b>FREE</b></button>
+      </div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-backdrop"></div>
+      <div class="wrap hero-content">
+        <div class="hero-copy"><span class="eyebrow">INDIA'S MOST TRUSTED PROPERTY PLATFORM</span><h1>Find a place<br>to call <em>home.</em></h1><p>Discover verified homes and make your next move with confidence.</p></div>
+        <section class="search-panel" aria-label="Property search">
+          <div class="search-tabs" role="tablist">
+            <button class="search-tab active" data-tab="Buy" role="tab" aria-selected="true">Buy</button>
+            <button class="search-tab" data-tab="Rent" role="tab" aria-selected="false">Rent</button>
+            <button class="search-tab" data-tab="PG" role="tab" aria-selected="false">PG</button>
+            <button class="search-tab" data-tab="Plot" role="tab" aria-selected="false">Plot</button>
+            <button class="search-tab" data-tab="Commercial" role="tab" aria-selected="false">Commercial</button>
+            <button class="search-tab" data-tab="New Projects" role="tab" aria-selected="false">New Projects</button>
+          </div>
+          <div class="search-fields">
+            <label class="field locality-field"><span>City & locality</span><div class="locality-input"><span class="field-pin">⌖</span><input id="localityInput" type="search" placeholder="Search city, locality or project" autocomplete="off"><button id="clearLocality" aria-label="Clear locality">×</button></div><div class="suggestions" id="suggestions"></div></label>
+            <label class="field"><span>Property type</span><select id="typeSelect"><option value="">All property types</option><option>Flat</option><option>House/Villa</option><option>Plot</option><option>Office Space</option><option>PG</option></select></label>
+            <label class="field"><span>Budget</span><select id="budgetSelect"><option value="">Any budget</option><option value="5000000">Under ₹50 Lac</option><option value="10000000">Under ₹1 Cr</option><option value="20000000">Under ₹2 Cr</option><option value="50000000">Under ₹5 Cr</option></select></label>
+            <button class="search-submit" id="searchButton"><span>⌕</span> Search</button>
+          </div>
+          <div class="quick-search"><span>Popular:</span><button data-quick="Ready to Move">Ready to Move</button><button data-quick="Owner">Owner Properties — Zero Brokerage</button><button data-quick="Verified">Verified Properties</button><button data-quick="Bachelor Friendly">Bachelor Friendly</button><button data-quick="Furnished">Furnished Homes</button><button data-quick="Newly Launched">Newly Launched</button></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="results-section wrap" id="results">
+      <div class="section-heading results-heading"><div><span class="eyebrow red">CURATED FOR YOU</span><h2>Homes that feel like <em>you.</em></h2><p id="resultSummary">Explore verified properties in Bengaluru</p></div><div class="view-controls"><button class="view-button active" data-view="list">▤ <span>List</span></button><button class="view-button" data-view="map">⌖ <span>Map</span></button><button class="filter-toggle" id="filterToggle">☷ <span>Filters</span></button></div></div>
+      <div class="explorer">
+        <aside class="filter-panel" id="filterPanel">
+          <div class="filter-head"><strong>Refine your search</strong><button id="resetFilters">Reset</button></div>
+          <label class="filter-label">BHK configuration</label><div class="choice-row" id="bhkOptions"><button data-bhk="1">1 BHK</button><button data-bhk="2">2 BHK</button><button data-bhk="3">3 BHK</button><button data-bhk="4">4+ BHK</button></div>
+          <label class="filter-label" for="sortSelect">Sort by</label><select class="filter-select" id="sortSelect"><option value="recommended">Recommended</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option></select>
+          <div class="filter-note"><span class="verified-dot">✓</span> Listings are reviewed for quality</div>
+        </aside>
+        <div class="property-area">
+          <div class="listing-toolbar"><strong id="resultCount">0 properties</strong><span>Handpicked homes · Updated today</span><button id="compareButton" class="text-button">Compare <span id="compareCount">0</span></button></div>
+          <div class="property-grid" id="propertyGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><span>⌂</span><h3>No homes found just yet</h3><p>Try adjusting your filters or exploring another city.</p><button class="outline-button" id="emptyReset">Clear filters</button></div>
+        </div>
+        <aside class="map-panel" id="mapPanel" aria-label="Map of properties"><div class="map-topline"><span>PROPERTY MAP</span><span class="map-zoom"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button></span></div><div class="map-art"><div class="map-water"></div><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-road road-three"></div><span class="map-label label-one">Whitefield</span><span class="map-label label-two">Indiranagar</span><span class="map-label label-three">Koramangala</span><div class="map-pins" id="mapPins"></div><div class="map-legend"><span>⌖</span> Approximate location</div></div></aside>
+      </div>
+    </section>
+
+    <section class="tool-section loan-section" id="loan"><div class="wrap tool-layout"><div class="tool-intro"><span class="eyebrow red">PLAN WITH CONFIDENCE</span><h2>Your dream home,<br>within reach.</h2><p>Estimate your monthly home loan payment and explore a plan that works for you.</p><a class="inline-link" href="#worth">Explore PropWorth <span>→</span></a><div class="bank-strip"><span>RATES FROM</span><b>SBI <i>8.50%</i></b><b>HDFC <i>8.70%</i></b><b>ICICI <i>8.75%</i></b><b>AXIS <i>8.75%</i></b></div></div><div class="calculator-card"><div class="calc-top"><div><span class="eyebrow">HOME LOAN EMI CALCULATOR</span><h3>Make the numbers feel simple.</h3></div><div class="donut" id="emiDonut"><div><strong id="principalPct">—</strong><small>PRINCIPAL</small></div></div></div><div class="calc-inputs">
+        <label class="range-control"><span>Loan amount <b id="loanAmountLabel">₹75,00,000</b></span><input id="loanAmount" type="range" min="1000000" max="30000000" step="100000" value="7500000"><small>₹10 Lac <span>₹3 Cr</span></small></label>
+        <label class="range-control"><span>Interest rate <b id="interestLabel">8.5%</b></span><input id="interestRate" type="range" min="6" max="14" step=".1" value="8.5"><small>6% <span>14%</span></small></label>
+        <label class="range-control"><span>Loan tenure <b id="tenureLabel">20 years</b></span><input id="loanTenure" type="range" min="5" max="30" step="1" value="20"><small>5 years <span>30 years</span></small></label>
+      </div><div class="emi-result"><div><span>MONTHLY EMI</span><strong id="emiValue">₹0</strong></div><div class="legend"><span><i class="principal-key"></i> Principal</span><span><i class="interest-key"></i> Interest</span></div><button class="small-red-button" id="loanApply">Check eligibility <span>→</span></button></div></div></div></section>
+
+    <section class="tool-section worth-section" id="worth"><div class="wrap worth-layout"><div><span class="eyebrow red">YOUR PROPERTY. REAL VALUE.</span><h2>Know what your home<br>is <em>worth.</em></h2><p>Get a quick, data-backed estimate based on local market trends.</p><div class="worth-trust"><span>✦ Locality-level insights</span><span>✦ 100% free estimate</span></div></div><form class="worth-card" id="worthForm"><div class="worth-form-head"><span class="worth-icon">⌂</span><div><h3>Instant property valuation</h3><p>A smarter starting point for your next move</p></div></div><div class="form-grid"><label>City<select id="worthCity"><option>Bengaluru</option><option>Mumbai</option><option>Delhi NCR</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option></select></label><label>Locality<input id="worthLocality" value="Whitefield" required></label><label>Property type<select id="worthType"><option>Apartment</option><option>House/Villa</option><option>Plot</option></select></label><label>BHK<select id="worthBhk"><option>1 BHK</option><option selected>2 BHK</option><option>3 BHK</option><option>4 BHK</option></select></label><label class="area-input">Area (sq.ft)<input id="worthArea" type="number" min="100" value="1200" required></label></div><button class="red-button full-width" type="submit">See my estimate <span>→</span></button><div class="worth-result hidden" id="worthResult"></div></form></div></section>
+
+    <section class="trends-section wrap"><div class="section-heading"><div><span class="eyebrow red">THE NEIGHBOURHOOD EDIT</span><h2>Locality rates & trends</h2><p>Know the market before you make a move.</p></div><a class="inline-link" href="#discover">Explore all localities <span>→</span></a></div><div class="trend-grid" id="trendGrid"></div></section>
+    <section class="breakeven-section"><div class="wrap breakeven-layout"><div><span class="eyebrow">A BETTER WAY TO DECIDE</span><h2>Buy or rent?<br>Get the <em>whole picture.</em></h2><p>Compare the long-term costs of owning and renting a home in just a few clicks.</p><label class="years-control">Compare over <select id="compareYears"><option>1</option><option>3</option><option>5</option><option selected>10</option><option>15</option></select> years</label></div><div class="breakdown-card"><div class="breakdown-row"><span><i class="buy-key"></i> Total cost to buy</span><strong id="buyCost">—</strong></div><div class="breakdown-row"><span><i class="rent-key"></i> Total cost to rent</span><strong id="rentCost">—</strong></div><div class="break-even-meter"><span id="breakEvenMeter"></span></div><div class="break-even-note" id="breakEvenNote"></div><small>Estimate based on a ₹1 Cr home, 8.5% interest and current area rents.</small></div></div></section>
+
+    <section class="projects-section wrap" id="projects"><div class="section-heading"><div><span class="eyebrow red">A LITTLE CLOSER TO HOME</span><h2>Projects worth a look</h2><p>Thoughtful spaces from developers you can trust.</p></div><div class="carousel-controls"><button id="projectPrev" aria-label="Previous projects">←</button><button id="projectNext" aria-label="Next projects">→</button></div></div><div class="project-track" id="projectTrack"></div></section>
+    <section class="guides-section" id="guides"><div class="wrap guides-layout"><div><span class="eyebrow red">GOOD TO KNOW</span><h2>Feel at home<br>with the <em>fine print.</em></h2><p>Clear answers to the questions that matter when you're making a move.</p></div><div class="faq-list" id="faqList"></div></div></section>
+    <section class="final-cta"><div class="wrap cta-content"><div><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>Have a home to share?</h2><p>Connect with the right people. Listing your property is on us.</p></div><button class="white-button" id="ctaPost">Post your property free <span>→</span></button><div class="cta-house">⌂</div></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span>magic<span>bricks</span></span></a><p>Helping you find your place, since day one.</p><div class="socials"><a href="#guides" aria-label="Instagram">ig</a><a href="#guides" aria-label="Facebook">f</a><a href="#guides" aria-label="LinkedIn">in</a></div></div><div class="footer-columns"><div><strong>Properties by city</strong><a href="#discover">Bengaluru</a><a href="#discover">Mumbai</a><a href="#discover">Delhi NCR</a><a href="#discover">Pune</a><a href="#discover">Hyderabad</a></div><div><strong>Explore</strong><a href="#discover">Buy properties</a><a href="#discover">Rent properties</a><a href="#projects">New projects</a><a href="#discover">PG & co-living</a><a href="#discover">Commercial</a></div><div><strong>Property services</strong><a href="#worth">PropWorth valuation</a><a href="#loan">Home loan calculator</a><a href="#discover">Property comparison</a><a href="#discover">Post a property</a></div><div><strong>Good to know</strong><a href="#guides">RERA guide</a><a href="#guides">Legal guides</a><a href="#guides">FAQs</a><a href="#guides">Terms & conditions</a><a href="#guides">Privacy policy</a></div><div class="app-download"><strong>Find us on the go</strong><span>Good homes, right in your pocket.</span><div><a href="#discover">▶ Google Play</a><a href="#discover"> App Store</a></div></div></div><div class="footer-bottom"><span>© 2025 MagicBricks. All rights reserved.</span><span>Made for finding your place.</span></div></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div id="modalContent"></div></section></div>
+  <aside class="drawer-backdrop hidden" id="drawerBackdrop"><section class="saved-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"><div class="drawer-head"><div><span class="eyebrow red">YOUR COLLECTION</span><h2 id="drawerTitle">Shortlisted homes</h2></div><button id="drawerClose" class="modal-close" aria-label="Close shortlist">×</button></div><div id="savedItems"></div></section></aside>
+</body>
+</html>
