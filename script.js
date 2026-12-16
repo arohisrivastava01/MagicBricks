@@ -144,7 +144,7 @@
     $("#maxAreaFilter").value=state.maxArea;
     $("#sortSelect").value=state.sort;
     $$(".search-tab").forEach(button=>{const active=button.dataset.tab===state.tab;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
-    $$(".quick-search button").forEach(button=>button.classList.toggle("selected",button.dataset.quick===state.quick));
+    $$(".quick-search button").forEach(button=>{const selected=button.dataset.quick===state.quick;button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));});
     $$("#bhkOptions button").forEach(button=>button.classList.toggle("selected",Number(button.dataset.bhk)===state.bhk));
     $$(".view-button").forEach(button=>button.classList.toggle("active",button.dataset.view===state.view));
     $(".explorer").classList.toggle("map-mode",state.view==="map");
