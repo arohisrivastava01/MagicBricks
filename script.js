@@ -146,7 +146,7 @@
     $$(".search-tab").forEach(button=>{const active=button.dataset.tab===state.tab;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
     $$(".quick-search button").forEach(button=>{const selected=button.dataset.quick===state.quick;button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));});
     $$("#bhkOptions button").forEach(button=>{const selected=Number(button.dataset.bhk)===state.bhk;button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));});
-    $$(".view-button").forEach(button=>button.classList.toggle("active",button.dataset.view===state.view));
+    $$(".view-button").forEach(button=>{const selected=button.dataset.view===state.view;button.classList.toggle("active",selected);button.setAttribute("aria-pressed",String(selected));});
     $(".explorer").classList.toggle("map-mode",state.view==="map");
   }
   function syncBudgetOptions() {
