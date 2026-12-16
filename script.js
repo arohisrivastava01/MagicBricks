@@ -141,7 +141,7 @@
     if(state.bhk)filters.push(["bhk",state.bhk===4?"4+ BHK":`${state.bhk} BHK`]);
     if(state.quick)filters.push(["quick",state.quick]);
     const container=$("#activeFilters");
-    container.innerHTML=filters.map(([key,label])=>`<button type="button" class="active-filter-chip" data-remove-filter="${key}" aria-label="Remove ${esc(label)} filter">${esc(label)} <span aria-hidden="true">×</span></button>`).join("");
+    container.innerHTML=filters.map(([key,label])=>`<button type="button" class="active-filter-chip" data-remove-filter="${key}" aria-label="Remove ${esc(label)} filter">${esc(label)} <span aria-hidden="true">×</span></button>`).join("")+(filters.length?'<button type="button" class="text-button" data-clear-search-filters>Clear all</button>':"");
     container.classList.toggle("hidden",filters.length===0);
   }
   function renderRecentlyViewed() {
@@ -285,7 +285,7 @@
   $("#statusFilter").addEventListener("change",event=>setState({status:event.target.value}));
   $("#minAreaFilter").addEventListener("input",event=>setAreaBound("minArea",event.target.value));
   $("#maxAreaFilter").addEventListener("input",event=>setAreaBound("maxArea",event.target.value));
-  $("#activeFilters").addEventListener("click",event=>{const chip=event.target.closest("[data-remove-filter]");if(!chip)return;const key=chip.dataset.removeFilter;setState({[key]:key==="bhk"?0:""});});
+  $("#activeFilters").addEventListener("click",event=>{if(event.target.closest("[data-clear-search-filters]")){$("#resetFilters").click();return;}const chip=event.target.closest("[data-remove-filter]");if(!chip)return;const key=chip.dataset.removeFilter;setState({[key]:key==="bhk"?0:""});});
   $("#budgetSelect").addEventListener("change",event=>setState({budget:event.target.value}));
   $$(".quick-search button").forEach(button=>button.addEventListener("click",()=>setState({quick:state.quick===button.dataset.quick?"":button.dataset.quick})));
   $$("#bhkOptions button").forEach(button=>button.addEventListener("click",()=>setState({bhk:state.bhk===Number(button.dataset.bhk)?0:Number(button.dataset.bhk)})));
