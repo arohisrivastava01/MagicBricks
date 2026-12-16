@@ -156,6 +156,11 @@
     select.innerHTML='<option value="">Any budget</option>'+options.map(([value,label])=>`<option value="${value}">${label}</option>`).join("");
     state.budget=options.some(([value])=>String(value)===current)?current:"";
   }
+  function setAreaBound(bound,value) {
+    const other=bound==="minArea"?"maxArea":"minArea", patch={[bound]:value};
+    if(value&&state[other]&&(bound==="minArea"?Number(value)>Number(state[other]):Number(value)<Number(state[other]))) patch[other]="";
+    setState(patch);
+  }
   function setState(patch) { Object.assign(state,patch); syncBudgetOptions(); persist(); updateInputs(); renderCards(); }
   function modal(content) { $("#modalContent").innerHTML=content; $("#modalBackdrop").classList.remove("hidden"); document.body.classList.add("modal-open"); }
   function closeModal() { $("#modalBackdrop").classList.add("hidden"); document.body.classList.remove("modal-open"); }
@@ -260,8 +265,8 @@
   $("#typeSelect").addEventListener("change",event=>setState({type:event.target.value}));
   $("#furnishingFilter").addEventListener("change",event=>setState({furnishing:event.target.value}));
   $("#statusFilter").addEventListener("change",event=>setState({status:event.target.value}));
-  $("#minAreaFilter").addEventListener("input",event=>setState({minArea:event.target.value}));
-  $("#maxAreaFilter").addEventListener("input",event=>setState({maxArea:event.target.value}));
+  $("#minAreaFilter").addEventListener("input",event=>setAreaBound("minArea",event.target.value));
+  $("#maxAreaFilter").addEventListener("input",event=>setAreaBound("maxArea",event.target.value));
   $("#budgetSelect").addEventListener("change",event=>setState({budget:event.target.value}));
   $$(".quick-search button").forEach(button=>button.addEventListener("click",()=>setState({quick:state.quick===button.dataset.quick?"":button.dataset.quick})));
   $$("#bhkOptions button").forEach(button=>button.addEventListener("click",()=>setState({bhk:state.bhk===Number(button.dataset.bhk)?0:Number(button.dataset.bhk)})));
