@@ -127,7 +127,22 @@
       const rent=isRent(item), priceSq=rent?`${money(Math.round(item.price/item.area),true)}/sq.ft`:`${money(Math.round(item.price/item.area))}/sq.ft`;
       return `<article class="property-card" data-id="${esc(item.id)}" tabindex="0" aria-label="View ${esc(item.title)}"><div class="property-photo">${art(item)}<button class="photo-switch prev" aria-label="Previous photo">‹</button><button class="photo-switch next" aria-label="Next photo">›</button><span class="photo-count">▧ ${index%4+1}/4</span></div><div class="property-content"><div class="property-tag-row">${item.verified?'<span class="badge">✓ Verified</span>':""}${item.owner?'<span class="badge owner">Owner</span>':""}<button class="heart-button ${state.saved.includes(item.id)?"saved":""}" data-action="save" data-id="${esc(item.id)}" aria-label="${state.saved.includes(item.id)?"Remove from":"Add to"} shortlist">${state.saved.includes(item.id)?"♥":"♡"}</button></div><h3 class="property-title">${esc(item.title)}</h3><p class="property-locality">${esc(item.locality)}, ${esc(item.city)} · ${esc(item.type)}</p><div class="property-stats"><div><strong>${item.area.toLocaleString("en-IN")} sq.ft</strong><span>Super area</span></div><div><strong>${item.bhk?item.bhk+" BHK":"Commercial"}</strong><span>${esc(item.furnishing)}</span></div><div><strong>${esc(item.floor)}</strong><span>${esc(item.status)}</span></div></div><div class="property-bottom"><div class="price-block"><strong>${money(item.price,rent)}</strong><span>${priceSq} · ${esc(item.status)}</span></div><button class="card-contact" data-action="contact" data-id="${esc(item.id)}">Get phone</button><button class="card-visit" data-action="visit" data-id="${esc(item.id)}">Visit</button></div></div></article>`;
     }).join("");
-    renderPins(items); renderRecentlyViewed(); $("#savedCount").textContent=String(state.saved.length); $("#compareCount").textContent=String(state.compared.length);
+    renderPins(items); renderRecentlyViewed(); renderActiveFilters(); $("#savedCount").textContent=String(state.saved.length); $("#compareCount").textContent=String(state.compared.length);
+  }
+  function renderActiveFilters() {
+    const filters=[];
+    if(state.locality)filters.push(["locality",state.locality]);
+    if(state.type)filters.push(["type",state.type]);
+    if(state.furnishing)filters.push(["furnishing",state.furnishing]);
+    if(state.status)filters.push(["status",state.status]);
+    if(state.minArea)filters.push(["minArea",`Min ${state.minArea} sq.ft`]);
+    if(state.maxArea)filters.push(["maxArea",`Max ${state.maxArea} sq.ft`]);
+    if(state.budget)filters.push(["budget",$("#budgetSelect").selectedOptions[0].textContent]);
+    if(state.bhk)filters.push(["bhk",state.bhk===4?"4+ BHK":`${state.bhk} BHK`]);
+    if(state.quick)filters.push(["quick",state.quick]);
+    const container=$("#activeFilters");
+    container.innerHTML=filters.map(([key,label])=>`<button type="button" class="active-filter-chip" data-remove-filter="${key}" aria-label="Remove ${esc(label)} filter">${esc(label)} <span aria-hidden="true">×</span></button>`).join("");
+    container.classList.toggle("hidden",filters.length===0);
   }
   function renderRecentlyViewed() {
     const items=state.recentlyViewed.map(listingById).filter(Boolean);
