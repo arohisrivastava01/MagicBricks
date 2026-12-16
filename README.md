@@ -16,6 +16,7 @@ The hero photo currently loads from Unsplash. If offline, the CSS background fal
 
 - Sticky multi-tier navigation, city selector, local account state, and a two-step free property listing flow.
 - Six search modes (Buy, Rent, PG, Plot, Commercial and New Projects), locality suggestions, type and budget controls, BHK filters, quick collections, sorting and live counts.
+- Search refinements include comma-separated locality terms, furnished/availability/area filters, 4+ BHK matching, unit-price and area sorting, keyboard-navigable suggestions, and removable active-filter chips.
 - 28+ example listings across seven Indian markets, responsive list/map views, approximate map pins, property detail views, shortlist, lead and site-visit forms, and comparison of up to three properties.
 - Recently viewed properties are saved in local storage, deduplicated and ordered by latest view, capped at six, and removable with Clear history.
 - Home-loan EMI calculator with principal/interest visualization, property valuation estimate, locality price trends, and buy-versus-rent estimate.
