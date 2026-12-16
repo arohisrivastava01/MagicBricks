@@ -23,6 +23,13 @@ The hero photo currently loads from Unsplash. If offline, the CSS background fal
 - Featured project carousel, expandable legal and home-buying guides, activity dashboard, and multi-column footer.
 - Shortlists, recently viewed properties, account label, inquiries, site visits and posted listings persist in browser `localStorage`. This is a front-end demonstration: it does not connect to a real estate database, authenticate accounts, submit actual leads, or provide verified market/financial advice. Contact details displayed after a lead form are clearly marked as demo data.
 
+## Branding & logo assets
+
+- `assets/images/magicbricks-logo.png` contains the supplied full MagicBricks logo.
+- `assets/images/magicbricks-logo-horizontal.png` is the responsive horizontal lockup used in the header, hero, login dialog and footer.
+- `assets/images/magicbricks-mark.png` is the house-mark icon used for the favicon, touch icon and compact mobile header.
+- Use relative paths from `index.html`; keep logo images inside their aspect-preserving containers.
+
 ## Notes
 
 The city/locality rates, project details, properties, RERA identifiers and calculator assumptions are sample demonstration data; verify all details with the relevant owner, developer, financial institution or authority before relying on them. The portal does not collect or transmit form data to a server. Data is stored only in the current browser profile and can be cleared by removing this site's local storage.
