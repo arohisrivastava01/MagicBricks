@@ -271,7 +271,7 @@
   $$(".quick-search button").forEach(button=>button.addEventListener("click",()=>setState({quick:state.quick===button.dataset.quick?"":button.dataset.quick})));
   $$("#bhkOptions button").forEach(button=>button.addEventListener("click",()=>setState({bhk:state.bhk===Number(button.dataset.bhk)?0:Number(button.dataset.bhk)})));
   $$(".view-button").forEach(button=>button.addEventListener("click",()=>setState({view:button.dataset.view})));
-  $("#filterToggle").addEventListener("click",()=>$("#filterPanel").classList.toggle("open"));
+  $("#filterToggle").addEventListener("click",()=>{const open=$("#filterPanel").classList.toggle("open");$("#filterToggle").setAttribute("aria-expanded",String(open));});
   $("#resetFilters").addEventListener("click",()=>setState({locality:"",type:"",furnishing:"",status:"",minArea:"",maxArea:"",budget:"",bhk:0,quick:"",sort:"recommended"}));
   $("#emptyReset").addEventListener("click",()=>setState({locality:"",type:"",furnishing:"",status:"",minArea:"",maxArea:"",budget:"",bhk:0,quick:"",sort:"recommended"}));
   $("#sortSelect").addEventListener("change",event=>{state.sort=event.target.value;persist();renderCards();});
