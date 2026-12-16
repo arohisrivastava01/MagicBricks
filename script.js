@@ -104,7 +104,8 @@
       if (state.status && item.status !== state.status) return false;
       if (state.minArea && item.area < Number(state.minArea)) return false;
       if (state.maxArea && item.area > Number(state.maxArea)) return false;
-      if (state.locality && !(item.locality + " " + item.title).toLowerCase().includes(state.locality.toLowerCase())) return false;
+      const localityTerms=state.locality.split(",").map(term=>term.trim().toLowerCase()).filter(Boolean);
+      if (localityTerms.length&&!localityTerms.some(term=>(item.locality+" "+item.title).toLowerCase().includes(term))) return false;
       if (state.bhk && (state.bhk === 4 ? item.bhk < 4 : item.bhk !== state.bhk)) return false;
       if (state.budget && item.price > Number(state.budget)) return false;
       if (state.quick === "Ready to Move" && item.status !== "Ready to Move") return false;
