@@ -110,7 +110,7 @@
       if (state.quick === "Furnished" && item.furnishing !== "Furnished") return false;
       if (state.quick === "Newly Launched" && item.status !== "Under Construction") return false;
       return true;
-    }).sort((a,b) => state.sort === "price-low" ? a.price-b.price : state.sort === "price-high" ? b.price-a.price : state.sort === "area-high" ? b.area-a.area : state.sort === "unit-price-low" ? a.price/a.area-b.price/b.area : 0);
+    }).sort((a,b) => state.sort === "price-low" ? a.price-b.price : state.sort === "price-high" ? b.price-a.price : state.sort === "area-high" ? b.area-a.area : state.sort === "unit-price-low" ? a.price/a.area-b.price/b.area : state.sort === "unit-price-high" ? b.price/b.area-a.price/a.area : 0);
   }
   function renderCards() {
     const items=filteredListings(), grid=$("#propertyGrid");
