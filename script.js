@@ -101,7 +101,7 @@
       if (state.tab === "Commercial" && item.category !== "Commercial") return false;
       if (state.type && item.type !== state.type) return false;
       if (state.locality && !(item.locality + " " + item.title).toLowerCase().includes(state.locality.toLowerCase())) return false;
-      if (state.bhk && item.bhk !== state.bhk) return false;
+      if (state.bhk && (state.bhk === 4 ? item.bhk < 4 : item.bhk !== state.bhk)) return false;
       if (state.budget && item.price > Number(state.budget)) return false;
       if (state.quick === "Ready to Move" && item.status !== "Ready to Move") return false;
       if (state.quick === "Owner" && !item.owner) return false;
