@@ -54,7 +54,7 @@
     try { return JSON.parse(localStorage.getItem(localStorageKey) || "{}"); }
     catch (error) { console.warn("Saved portal data could not be read.", error); return {}; }
   };
-  const state = Object.assign({city:"Bengaluru", tab:"Buy", locality:"", type:"", furnishing:"", budget:"", bhk:0, quick:"", view:"list", sort:"recommended", saved:[], contacted:[], visits:[], posted:[], compared:[], recentlyViewed:[], account:""}, loadState());
+  const state = Object.assign({city:"Bengaluru", tab:"Buy", locality:"", type:"", furnishing:"", status:"", budget:"", bhk:0, quick:"", view:"list", sort:"recommended", saved:[], contacted:[], visits:[], posted:[], compared:[], recentlyViewed:[], account:""}, loadState());
   state.saved = Array.isArray(state.saved) ? state.saved : [];
   state.contacted = Array.isArray(state.contacted) ? state.contacted : [];
   state.visits = Array.isArray(state.visits) ? state.visits : [];
@@ -101,6 +101,7 @@
       if (state.tab === "Commercial" && item.category !== "Commercial") return false;
       if (state.type && item.type !== state.type) return false;
       if (state.furnishing && item.furnishing !== state.furnishing) return false;
+      if (state.status && item.status !== state.status) return false;
       if (state.locality && !(item.locality + " " + item.title).toLowerCase().includes(state.locality.toLowerCase())) return false;
       if (state.bhk && (state.bhk === 4 ? item.bhk < 4 : item.bhk !== state.bhk)) return false;
       if (state.budget && item.price > Number(state.budget)) return false;
@@ -136,6 +137,7 @@
   function updateInputs() {
     $("#currentCity").textContent=state.city; $("#localityInput").value=state.locality; $("#typeSelect").value=state.type; $("#budgetSelect").value=state.budget;
     $("#furnishingFilter").value=state.furnishing;
+    $("#statusFilter").value=state.status;
     $("#sortSelect").value=state.sort;
     $$(".search-tab").forEach(button=>{const active=button.dataset.tab===state.tab;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
     $$(".quick-search button").forEach(button=>button.classList.toggle("selected",button.dataset.quick===state.quick));
@@ -253,13 +255,14 @@
   $("#clearLocality").addEventListener("click",()=>{setState({locality:""});$("#localityInput").focus();});
   $("#typeSelect").addEventListener("change",event=>setState({type:event.target.value}));
   $("#furnishingFilter").addEventListener("change",event=>setState({furnishing:event.target.value}));
+  $("#statusFilter").addEventListener("change",event=>setState({status:event.target.value}));
   $("#budgetSelect").addEventListener("change",event=>setState({budget:event.target.value}));
   $$(".quick-search button").forEach(button=>button.addEventListener("click",()=>setState({quick:state.quick===button.dataset.quick?"":button.dataset.quick})));
   $$("#bhkOptions button").forEach(button=>button.addEventListener("click",()=>setState({bhk:state.bhk===Number(button.dataset.bhk)?0:Number(button.dataset.bhk)})));
   $$(".view-button").forEach(button=>button.addEventListener("click",()=>setState({view:button.dataset.view})));
   $("#filterToggle").addEventListener("click",()=>$("#filterPanel").classList.toggle("open"));
-  $("#resetFilters").addEventListener("click",()=>setState({locality:"",type:"",furnishing:"",budget:"",bhk:0,quick:"",sort:"recommended"}));
-  $("#emptyReset").addEventListener("click",()=>setState({locality:"",type:"",furnishing:"",budget:"",bhk:0,quick:"",sort:"recommended"}));
+  $("#resetFilters").addEventListener("click",()=>setState({locality:"",type:"",furnishing:"",status:"",budget:"",bhk:0,quick:"",sort:"recommended"}));
+  $("#emptyReset").addEventListener("click",()=>setState({locality:"",type:"",furnishing:"",status:"",budget:"",bhk:0,quick:"",sort:"recommended"}));
   $("#sortSelect").addEventListener("change",event=>{state.sort=event.target.value;persist();renderCards();});
   $("#searchButton").addEventListener("click",()=>{renderCards();$("#results").scrollIntoView({behavior:"smooth"});});
   $("#propertyGrid").addEventListener("click",event=>{
