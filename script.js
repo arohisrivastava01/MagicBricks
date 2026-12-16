@@ -54,7 +54,7 @@
     try { return JSON.parse(localStorage.getItem(localStorageKey) || "{}"); }
     catch (error) { console.warn("Saved portal data could not be read.", error); return {}; }
   };
-  const state = Object.assign({city:"Bengaluru", tab:"Buy", locality:"", type:"", budget:"", bhk:0, quick:"", view:"list", saved:[], contacted:[], visits:[], posted:[], compared:[], recentlyViewed:[], account:""}, loadState());
+  const state = Object.assign({city:"Bengaluru", tab:"Buy", locality:"", type:"", budget:"", bhk:0, quick:"", view:"list", sort:"recommended", saved:[], contacted:[], visits:[], posted:[], compared:[], recentlyViewed:[], account:""}, loadState());
   state.saved = Array.isArray(state.saved) ? state.saved : [];
   state.contacted = Array.isArray(state.contacted) ? state.contacted : [];
   state.visits = Array.isArray(state.visits) ? state.visits : [];
@@ -134,6 +134,7 @@
   }
   function updateInputs() {
     $("#currentCity").textContent=state.city; $("#localityInput").value=state.locality; $("#typeSelect").value=state.type; $("#budgetSelect").value=state.budget;
+    $("#sortSelect").value=state.sort;
     $$(".search-tab").forEach(button=>{const active=button.dataset.tab===state.tab;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
     $$(".quick-search button").forEach(button=>button.classList.toggle("selected",button.dataset.quick===state.quick));
     $$("#bhkOptions button").forEach(button=>button.classList.toggle("selected",Number(button.dataset.bhk)===state.bhk));
