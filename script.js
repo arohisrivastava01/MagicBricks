@@ -54,13 +54,16 @@
     try { return JSON.parse(localStorage.getItem(localStorageKey) || "{}"); }
     catch (error) { console.warn("Saved portal data could not be read.", error); return {}; }
   };
-  const state = Object.assign({city:"Bengaluru", tab:"Buy", locality:"", type:"", budget:"", bhk:0, quick:"", view:"list", saved:[], contacted:[], visits:[], posted:[], compared:[], account:""}, loadState());
+  const state = Object.assign({city:"Bengaluru", tab:"Buy", locality:"", type:"", budget:"", bhk:0, quick:"", view:"list", saved:[], contacted:[], visits:[], posted:[], compared:[], recentlyViewed:[], account:""}, loadState());
   state.saved = Array.isArray(state.saved) ? state.saved : [];
   state.contacted = Array.isArray(state.contacted) ? state.contacted : [];
   state.visits = Array.isArray(state.visits) ? state.visits : [];
   state.posted = Array.isArray(state.posted) ? state.posted : [];
   state.compared = Array.isArray(state.compared) ? state.compared : [];
   const allListings = baseListings.concat(state.posted);
+  state.recentlyViewed = Array.isArray(state.recentlyViewed)
+    ? [...new Set(state.recentlyViewed.filter(id => typeof id === "string" && allListings.some(item => item.id === id)))].slice(0, 6)
+    : [];
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -119,7 +122,12 @@
       const rent=isRent(item), priceSq=rent?`${money(Math.round(item.price/item.area),true)}/sq.ft`:`${money(Math.round(item.price/item.area))}/sq.ft`;
       return `<article class="property-card" data-id="${esc(item.id)}" tabindex="0" aria-label="View ${esc(item.title)}"><div class="property-photo">${art(item)}<button class="photo-switch prev" aria-label="Previous photo">‹</button><button class="photo-switch next" aria-label="Next photo">›</button><span class="photo-count">▧ ${index%4+1}/4</span></div><div class="property-content"><div class="property-tag-row">${item.verified?'<span class="badge">✓ Verified</span>':""}${item.owner?'<span class="badge owner">Owner</span>':""}<button class="heart-button ${state.saved.includes(item.id)?"saved":""}" data-action="save" data-id="${esc(item.id)}" aria-label="${state.saved.includes(item.id)?"Remove from":"Add to"} shortlist">${state.saved.includes(item.id)?"♥":"♡"}</button></div><h3 class="property-title">${esc(item.title)}</h3><p class="property-locality">${esc(item.locality)}, ${esc(item.city)} · ${esc(item.type)}</p><div class="property-stats"><div><strong>${item.area.toLocaleString("en-IN")} sq.ft</strong><span>Super area</span></div><div><strong>${item.bhk?item.bhk+" BHK":"Commercial"}</strong><span>${esc(item.furnishing)}</span></div><div><strong>${esc(item.floor)}</strong><span>${esc(item.status)}</span></div></div><div class="property-bottom"><div class="price-block"><strong>${money(item.price,rent)}</strong><span>${priceSq} · ${esc(item.status)}</span></div><button class="card-contact" data-action="contact" data-id="${esc(item.id)}">Get phone</button><button class="card-visit" data-action="visit" data-id="${esc(item.id)}">Visit</button></div></div></article>`;
     }).join("");
-    renderPins(items); $("#savedCount").textContent=String(state.saved.length); $("#compareCount").textContent=String(state.compared.length);
+    renderPins(items); renderRecentlyViewed(); $("#savedCount").textContent=String(state.saved.length); $("#compareCount").textContent=String(state.compared.length);
+  }
+  function renderRecentlyViewed() {
+    const items=state.recentlyViewed.map(listingById).filter(Boolean);
+    $("#clearRecentlyViewed").disabled=items.length===0;
+    $("#recentlyViewedList").innerHTML=items.length?items.map(item=>`<article class="recent-card" data-id="${esc(item.id)}" tabindex="0" aria-label="Reopen ${esc(item.title)}"><div class="recent-photo">${art(item)}<span class="recent-badge">Recently viewed</span></div><div class="recent-card-info"><h3>${esc(item.title)}</h3><p>${esc(item.locality)}, ${esc(item.city)} · ${item.bhk?item.bhk+" BHK":esc(item.type)}</p><strong>${money(item.price,isRent(item))}</strong></div></article>`).join(""):'<div class="recently-empty"><span>◷</span><p>Properties you open will show up here.</p></div>';
   }
   function renderPins(items=filteredListings()) {
     $("#mapPins").innerHTML=items.slice(0,12).map(item=>`<button class="map-pin" data-id="${esc(item.id)}" style="left:${item.longitude}%;top:${item.latitude}%" aria-label="${money(item.price,isRent(item))}"><span>${money(item.price,isRent(item))}</span></button>`).join("");
@@ -146,6 +154,9 @@
     modal(`<span class="eyebrow">A PLACE THAT FEELS LIKE YOURS</span><h2 id="modalTitle">Choose your city</h2><p>Browse homes and local insights near you.</p><div class="city-grid">${cities.map(city=>`<button class="city-option ${city===state.city?"selected":""}" data-city="${esc(city)}">⌖ &nbsp;${esc(city)}</button>`).join("")}</div>`);
   }
   function openDetail(item) {
+    state.recentlyViewed=[item.id,...state.recentlyViewed.filter(id=>id!==item.id)].slice(0,6);
+    persist();
+    renderRecentlyViewed();
     modal(`<span class="eyebrow">${item.verified?"✓ VERIFIED LISTING":"PROPERTY DETAILS"} · ${esc(item.city.toUpperCase())}</span><div class="detail-hero">${art(item,true)}</div><div class="detail-nav"><h2 id="modalTitle">${esc(item.title)}</h2><span class="detail-price">${money(item.price,isRent(item))}</span></div><p>${esc(item.locality)}, ${esc(item.city)} · ${esc(item.type)} · ${esc(item.status)}</p><div class="detail-meta"><span>AREA<b>${item.area.toLocaleString("en-IN")} sq.ft</b></span><span>CONFIGURATION<b>${item.bhk?item.bhk+" BHK":"Commercial"}</b></span><span>FURNISHING<b>${esc(item.furnishing)}</b></span><span>FLOOR<b>${esc(item.floor)}</b></span><span>FACING<b>${esc(item.facing)}</b></span><span>PROPERTY AGE<b>${esc(item.age)}</b></span><span>PRICE / SQ.FT<b>${money(Math.round(item.price/item.area),isRent(item))}</b></span><span>POSSESSION<b>${esc(item.status)}</b></span></div><div class="detail-section"><h3>Amenities you'll love</h3><div class="amenity-pills">${item.amenities.map(x=>`<span>✓ ${esc(x)}</span>`).join("")}</div></div><div class="detail-section"><h3>Good to know</h3><div class="verify-block">✓ ${item.verified?"RERA / listing verified":"Property details shared by owner"}<br>RERA / verification: ${esc(item.rera)}<br>Nearby: Metro 1.2 km · School 0.8 km · Hospital 1.5 km</div></div><div class="modal-actions"><button class="red-button" data-action="contact" data-id="${esc(item.id)}">Contact ${item.owner?"owner":"agent"}</button><button class="outline-button" data-action="visit" data-id="${esc(item.id)}">Book a site visit</button></div>`);
   }
   function openContact(item) {
@@ -227,6 +238,9 @@
   $("#modalContent").addEventListener("click",event=>{const city=event.target.closest("[data-city]");if(city){setState({city:city.dataset.city,locality:""});closeModal();return;}const action=event.target.closest("[data-action]");if(action){const item=listingById(action.dataset.id);if(!item)return;if(action.dataset.action==="contact")openContact(item);if(action.dataset.action==="visit")openVisit(item);}});
   $("#accountButton").addEventListener("click",()=>state.account?openActivity():openLogin());
   $("#savedButton").addEventListener("click",openSaved);
+  $("#clearRecentlyViewed").addEventListener("click",()=>{state.recentlyViewed=[];persist();renderRecentlyViewed();toast("Recently viewed history cleared.");});
+  $("#recentlyViewedList").addEventListener("click",event=>{const card=event.target.closest(".recent-card");if(card){const item=listingById(card.dataset.id);if(item)openDetail(item);}});
+  $("#recentlyViewedList").addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&event.target.matches(".recent-card")){event.preventDefault();const item=listingById(event.target.dataset.id);if(item)openDetail(item);}});
   $("#drawerClose").addEventListener("click",()=>$("#drawerBackdrop").classList.add("hidden"));
   $("#drawerBackdrop").addEventListener("click",event=>{if(event.target.id==="drawerBackdrop")$("#drawerBackdrop").classList.add("hidden");});
   $("#postButton").addEventListener("click",()=>openPost(1));$("#ctaPost").addEventListener("click",()=>openPost(1));
