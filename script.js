@@ -259,7 +259,7 @@
   $("#drawerBackdrop").addEventListener("click",event=>{if(event.target.id==="drawerBackdrop")$("#drawerBackdrop").classList.add("hidden");});
   $("#postButton").addEventListener("click",()=>openPost(1));$("#ctaPost").addEventListener("click",()=>openPost(1));
   $("#localityInput").addEventListener("input",event=>{state.locality=event.target.value.trim();persist();renderCards();const val=event.target.value.toLowerCase();const found=(cityData[state.city]||[]).filter(([locality])=>locality.toLowerCase().includes(val)).slice(0,5);$("#suggestions").innerHTML=val?found.map(([locality])=>`<button role="option" aria-selected="false" data-suggestion="${esc(locality)}">⌖ &nbsp;${esc(locality)}, ${esc(state.city)}</button>`).join(""):"";});
-  $("#localityInput").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();$("#suggestions").innerHTML="";$("#localityInput").blur();}});
+  $("#localityInput").addEventListener("keydown",event=>{if(event.key==="Escape"){$("#suggestions").innerHTML="";return;}if(event.key==="Enter"){event.preventDefault();$("#suggestions").innerHTML="";$("#localityInput").blur();}});
   $("#suggestions").addEventListener("click",event=>{const button=event.target.closest("[data-suggestion]");if(button){state.locality=button.dataset.suggestion;$("#localityInput").value=state.locality;$("#suggestions").innerHTML="";persist();renderCards();}});
   $("#clearLocality").addEventListener("click",()=>{setState({locality:""});$("#localityInput").focus();});
   $("#typeSelect").addEventListener("change",event=>setState({type:event.target.value}));
