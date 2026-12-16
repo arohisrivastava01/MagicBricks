@@ -285,6 +285,7 @@
   $("#statusFilter").addEventListener("change",event=>setState({status:event.target.value}));
   $("#minAreaFilter").addEventListener("input",event=>setAreaBound("minArea",event.target.value));
   $("#maxAreaFilter").addEventListener("input",event=>setAreaBound("maxArea",event.target.value));
+  $("#activeFilters").addEventListener("click",event=>{const chip=event.target.closest("[data-remove-filter]");if(!chip)return;const key=chip.dataset.removeFilter;setState({[key]:key==="bhk"?0:""});});
   $("#budgetSelect").addEventListener("change",event=>setState({budget:event.target.value}));
   $$(".quick-search button").forEach(button=>button.addEventListener("click",()=>setState({quick:state.quick===button.dataset.quick?"":button.dataset.quick})));
   $$("#bhkOptions button").forEach(button=>button.addEventListener("click",()=>setState({bhk:state.bhk===Number(button.dataset.bhk)?0:Number(button.dataset.bhk)})));
